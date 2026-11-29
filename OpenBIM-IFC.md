@@ -100,7 +100,7 @@ Diese Fälle werden **abgewiesen**, nicht approximiert. Das ist eine bewusste Si
 
 ### 4.4 Validierung
 
-Die lokale Ausgabeprüfung ruft `ifcopenshell.validate.validate(..., express_rules=False)` auf. Das prüft Syntax und Schema, aber nicht den vollen normativen Regelumfang des buildingSMART Validation Service. Details: [IFC-Validierung](./OpenBIM-IFC-Validierung.html).
+Die lokale Ausgabeprüfung ruft `ifcopenshell.validate.validate(..., express_rules=False)` auf. Das prüft Syntax und Schema, aber nicht den vollen normativen Regelumfang des buildingSMART Validation Service. Details: [IFC-Validierung](OpenBIM-IFC-Validierung.md).
 
 ## 5. Was BauReady heute nicht ist
 

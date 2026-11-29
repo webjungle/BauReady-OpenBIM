@@ -8,7 +8,7 @@ layout: default
 
 Stand: **29.11.2026**<br>
 Status: **Plan. Keine Implementierung, keine Migration, kein Deployment, keine Abnahme.**<br>
-Bezug: [IDS 1.0](./OpenBIM-IDS.html) · [Lücken und Roadmap](./OpenBIM-Luecken-und-Roadmap.html) · [BauReady-Abgleich](./OpenBIM-BauReady-Abgleich.html)
+Bezug: [IDS 1.0](OpenBIM-IDS.md) · [Lücken und Roadmap](OpenBIM-Luecken-und-Roadmap.md) · [BauReady-Abgleich](OpenBIM-BauReady-Abgleich.md)
 
 ## 1. Entscheidung
 

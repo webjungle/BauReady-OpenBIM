@@ -124,7 +124,7 @@ Ein IDS-Checker, der einen nicht unterstützten Facet stillschweigend übersprin
 
 ## 10. MVP-Plan
 
-Der konkrete, noch nicht implementierte MVP-Plan steht auf [IDS-1.0-MVP](./OpenBIM-IDS-MVP.html). Er beschreibt den fachlichen Umfang, die Engine-Entscheidung, die Queue- und API-Integration, die Testmatrix und die Abnahmegrenzen. Der Plan ist kein Implementierungsnachweis; bis zur Abnahme bleibt der Status **offen**.
+Der konkrete, noch nicht implementierte MVP-Plan steht auf [IDS-1.0-MVP](OpenBIM-IDS-MVP.md). Er beschreibt den fachlichen Umfang, die Engine-Entscheidung, die Queue- und API-Integration, die Testmatrix und die Abnahmegrenzen. Der Plan ist kein Implementierungsnachweis; bis zur Abnahme bleibt der Status **offen**.
 
 ## 11. Quellen
 

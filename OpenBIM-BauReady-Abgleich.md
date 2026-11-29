@@ -100,4 +100,4 @@ Diese Punkte sind ausdrücklich **nicht** erbracht:
 
 BauReady ist **kein «Open-BIM-Produkt» mit vollständiger Standardabdeckung**. Es ist ein Bauwerkzeug mit einer soliden IFC-/BCF-Basis und klaren, dokumentierten Grenzen. Der ehrliche nächste Schritt ist nicht eine breitere Marketingaussage, sondern die Schliessung der belegbaren Lücken: **IDS zuerst**, dann **Validierungsbericht**, dann **BCF-Rückkanal**, dann **bSDD** und **CDE-Metadaten**.
 
-Die Details und Abnahmekriterien stehen auf [Lücken und Roadmap](./OpenBIM-Luecken-und-Roadmap.html).
+Die Details und Abnahmekriterien stehen auf [Lücken und Roadmap](OpenBIM-Luecken-und-Roadmap.md).

@@ -131,10 +131,10 @@ Ohne diese sieben Punkte ist «openBIM» zu unscharf für eine belastbare Zusage
 
 ## 8. Weiterlesen
 
-- [IFC](./OpenBIM-IFC.html)
-- [IDS](./OpenBIM-IDS.html)
-- [BCF](./OpenBIM-BCF.html)
-- [IFC-Validierung](./OpenBIM-IFC-Validierung.html)
-- [bSDD](./OpenBIM-bSDD.html)
-- [Schweiz und ISO 19650](./OpenBIM-Schweiz-und-ISO-19650.html)
-- [Quellen](./OpenBIM-Quellen.html)
+- [IFC](OpenBIM-IFC.md)
+- [IDS](OpenBIM-IDS.md)
+- [BCF](OpenBIM-BCF.md)
+- [IFC-Validierung](OpenBIM-IFC-Validierung.md)
+- [bSDD](OpenBIM-bSDD.md)
+- [Schweiz und ISO 19650](OpenBIM-Schweiz-und-ISO-19650.md)
+- [Quellen](OpenBIM-Quellen.md)

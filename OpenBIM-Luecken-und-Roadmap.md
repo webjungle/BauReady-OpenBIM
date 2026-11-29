@@ -58,7 +58,7 @@ BauReady soll nur Aussagen machen, die durch Code und Tests belegt sind.
 
 Externe `.ids`-Dateien gegen IFC-Modelle prüfen und nachvollziehbare Ergebnisse liefern.
 
-**Detailplan:** [IDS-1.0-MVP](./OpenBIM-IDS-MVP.html) mit Architektur, Testmatrix, Abnahmekriterien und ausdrücklichen Nicht-Zielen.
+**Detailplan:** [IDS-1.0-MVP](OpenBIM-IDS-MVP.md) mit Architektur, Testmatrix, Abnahmekriterien und ausdrücklichen Nicht-Zielen.
 
 ### Umfang
 

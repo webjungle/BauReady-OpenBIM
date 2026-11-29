@@ -42,30 +42,30 @@ BauReady hat heute **keine belegte Implementierung** für:
 
 ## Lesewege
 
-| Rolle                        | Empfohlene Reihenfolge                                                                                                                                                                                                                                                                                                        |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Entscheidung / Ausschreibung | [Plan](./OpenBIM-Plan.html) → [BauReady-Abgleich](./OpenBIM-BauReady-Abgleich.html) → [Lücken und Roadmap](./OpenBIM-Luecken-und-Roadmap.html)                                                                    |
-| BIM-Koordination             | [Standards-Übersicht](./OpenBIM-Standards.html) → [IFC](./OpenBIM-IFC.html) → [IDS](./OpenBIM-IDS.html) → [BCF](./OpenBIM-BCF.html)                                           |
-| Entwicklung                  | [BauReady-Abgleich](./OpenBIM-BauReady-Abgleich.html) → [Roadmap](./OpenBIM-Luecken-und-Roadmap.html) → [IDS-MVP](./OpenBIM-IDS-MVP.html) → [Quellen](./OpenBIM-Quellen.html) |
-| Schweiz / ISO 19650          | [Schweiz und ISO 19650](./OpenBIM-Schweiz-und-ISO-19650.html)                                                                                                                                                                                                                             |
+| Rolle                        | Empfohlene Reihenfolge                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entscheidung / Ausschreibung | [Plan](OpenBIM-Plan.md) → [BauReady-Abgleich](OpenBIM-BauReady-Abgleich.md) → [Lücken und Roadmap](OpenBIM-Luecken-und-Roadmap.md)                            |
+| BIM-Koordination             | [Standards-Übersicht](OpenBIM-Standards.md) → [IFC](OpenBIM-IFC.md) → [IDS](OpenBIM-IDS.md) → [BCF](OpenBIM-BCF.md)                                           |
+| Entwicklung                  | [BauReady-Abgleich](OpenBIM-BauReady-Abgleich.md) → [Roadmap](OpenBIM-Luecken-und-Roadmap.md) → [IDS-MVP](OpenBIM-IDS-MVP.md) → [Quellen](OpenBIM-Quellen.md) |
+| Schweiz / ISO 19650          | [Schweiz und ISO 19650](OpenBIM-Schweiz-und-ISO-19650.md)                                                                                                     |
 
 ## Seiten
 
-| Seite                                                                                             | Inhalt                                                                                     |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [Plan](./OpenBIM-Plan.html)                                   | Auftrag, Kurzresultat, Standard-Matrix, Zielbild, Roadmap, Risiken und Abnahmegrenzen.     |
-| [Standards-Übersicht](./OpenBIM-Standards.html)               | IFC, IDS, BCF, bSDD, Validierung, ISO 19650, LOIN und IDM; was normativ ist und was nicht. |
-| [IFC](./OpenBIM-IFC.html)                                     | IFC 4.3, Schemata, MVD, Dateiformate und die belegte BauReady-Teilmenge.                   |
-| [IDS](./OpenBIM-IDS.html)                                     | IDS 1.0, Aufbau, Prüfung versus Audit, Softwareliste und die BauReady-Lücke.               |
-| [IDS-1.0-MVP](./OpenBIM-IDS-MVP.html)                         | Konkreter MVP-Plan: Umfang, Architektur, API, UI, Testmatrix, Risiken und Abnahme.         |
-| [BCF](./OpenBIM-BCF.html)                                     | BCF-XML 3.0, BCF API 3.0, OpenCDE und der belegte Export ohne Import.                      |
-| [IFC-Validierung](./OpenBIM-IFC-Validierung.html)             | buildingSMART Validation Service, lokale Prüfgrenzen und der Unterschied zu IDS.           |
-| [bSDD](./OpenBIM-bSDD.html)                                   | Datenwörterbuch als Service, URI-Referenzen und die fehlende BauReady-Anbindung.           |
-| [BauReady-Abgleich](./OpenBIM-BauReady-Abgleich.html)         | Belegte Fähigkeiten, bewusste Grenzen, echte Lücken und zulässige Aussagen.                |
-| [Lücken und Roadmap](./OpenBIM-Luecken-und-Roadmap.html)      | Prioritäten, Arbeitspakete, Abnahmekriterien und was bewusst nicht gebaut wird.            |
-| [Schweiz und ISO 19650](./OpenBIM-Schweiz-und-ISO-19650.html) | CDE-Anforderungen, Schweizer Praxisquellen, IDC und openbim.ch.                            |
-| [Quellen](./OpenBIM-Quellen.html)                             | Normquellen, offizielle Seiten, PDFs und die Grenzen der Recherche.                        |
-| [Veröffentlichung](./OpenBIM-Veroeffentlichung.html)          | Wie die Seiten als statische GitHub-Pages-Site veröffentlicht und gepflegt werden.         |
+| Seite                                                     | Inhalt                                                                                     |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [Plan](OpenBIM-Plan.md)                                   | Auftrag, Kurzresultat, Standard-Matrix, Zielbild, Roadmap, Risiken und Abnahmegrenzen.     |
+| [Standards-Übersicht](OpenBIM-Standards.md)               | IFC, IDS, BCF, bSDD, Validierung, ISO 19650, LOIN und IDM; was normativ ist und was nicht. |
+| [IFC](OpenBIM-IFC.md)                                     | IFC 4.3, Schemata, MVD, Dateiformate und die belegte BauReady-Teilmenge.                   |
+| [IDS](OpenBIM-IDS.md)                                     | IDS 1.0, Aufbau, Prüfung versus Audit, Softwareliste und die BauReady-Lücke.               |
+| [IDS-1.0-MVP](OpenBIM-IDS-MVP.md)                         | Konkreter MVP-Plan: Umfang, Architektur, API, UI, Testmatrix, Risiken und Abnahme.         |
+| [BCF](OpenBIM-BCF.md)                                     | BCF-XML 3.0, BCF API 3.0, OpenCDE und der belegte Export ohne Import.                      |
+| [IFC-Validierung](OpenBIM-IFC-Validierung.md)             | buildingSMART Validation Service, lokale Prüfgrenzen und der Unterschied zu IDS.           |
+| [bSDD](OpenBIM-bSDD.md)                                   | Datenwörterbuch als Service, URI-Referenzen und die fehlende BauReady-Anbindung.           |
+| [BauReady-Abgleich](OpenBIM-BauReady-Abgleich.md)         | Belegte Fähigkeiten, bewusste Grenzen, echte Lücken und zulässige Aussagen.                |
+| [Lücken und Roadmap](OpenBIM-Luecken-und-Roadmap.md)      | Prioritäten, Arbeitspakete, Abnahmekriterien und was bewusst nicht gebaut wird.            |
+| [Schweiz und ISO 19650](OpenBIM-Schweiz-und-ISO-19650.md) | CDE-Anforderungen, Schweizer Praxisquellen, IDC und openbim.ch.                            |
+| [Quellen](OpenBIM-Quellen.md)                             | Normquellen, offizielle Seiten, PDFs und die Grenzen der Recherche.                        |
+| [Veröffentlichung](OpenBIM-Veroeffentlichung.md)          | Wie die Seiten als statische GitHub-Pages-Site veröffentlicht und gepflegt werden.         |
 
 ## Statuslegende
 
@@ -94,4 +94,4 @@ BauReady hat heute **keine belegte Implementierung** für:
 
 ## Veröffentlichung
 
-Die Dokumentation wird als statische Website über **GitHub Pages** veröffentlicht: <https://webjungle.github.io/BauReady-OpenBIM/>. Die Quelle bleibt `wiki/openbim/`; der BauReady-Anwendungscode bleibt privat. Der Weg, die Pflege und die Datengrenzen stehen auf [Veröffentlichung](./OpenBIM-Veroeffentlichung.html).
+Die Dokumentation wird als statische Website über **GitHub Pages** veröffentlicht: <https://webjungle.github.io/BauReady-OpenBIM/>. Die Quelle bleibt `wiki/openbim/`; der BauReady-Anwendungscode bleibt privat. Der Weg, die Pflege und die Datengrenzen stehen auf [Veröffentlichung](OpenBIM-Veroeffentlichung.md).

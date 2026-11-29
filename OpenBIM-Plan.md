@@ -8,7 +8,7 @@ layout: default
 
 Stand: **29.11.2026**<br>
 Status: **Plan und Analyse. Keine Implementierung, keine Migration, kein Deployment, keine Konformitätserklärung.**<br>
-Grundlage: Arbeitsbaum `docs/sbb-ifc-einbauplan`, BauReady-Code und die auf [Quellen](./OpenBIM-Quellen.html) genannten offiziellen Dokumente.
+Grundlage: Arbeitsbaum `docs/sbb-ifc-einbauplan`, BauReady-Code und die auf [Quellen](OpenBIM-Quellen.md) genannten offiziellen Dokumente.
 
 ## 1. Auftrag
 
@@ -211,7 +211,7 @@ Gemäss `AGENTS.md` bleiben Testreihen und fachliche Abnahme bei Luca. Dieser Pl
 ## 11. Dokumentation und GitHub
 
 - Die Quelle liegt unter `wiki/openbim/`.
-- Die Seite [Veröffentlichung](./OpenBIM-Veroeffentlichung.html) beschreibt die Pflege und die Veröffentlichung.
+- Die Seite [Veröffentlichung](OpenBIM-Veroeffentlichung.md) beschreibt die Pflege und die Veröffentlichung.
 - Die Dokumentation wird als statische GitHub-Pages-Site aus dem öffentlichen Repository `webjungle/BauReady-OpenBIM` veröffentlicht.
 - Der BauReady-Anwendungscode bleibt privat. Veröffentlicht werden nur die freigegebenen Dokumentationsseiten.
 - Die veröffentlichte Fassung ist eine Kopie; die Quelle bleibt `wiki/openbim/`.

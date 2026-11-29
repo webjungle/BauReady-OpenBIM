@@ -33,7 +33,7 @@ Das BauReady-Repository enthält den Anwendungscode und soll privat bleiben. Des
 1. Die Quelle unter `wiki/openbim/` ändern und prüfen.
 2. Die Seiten in das öffentliche Dokumentations-Repository übertragen.
 3. `Home.md` wird dort zu `index.md`.
-4. Absolute Wiki-Links werden auf relative HTML-Seiten umgestellt.
+4. Interne Links bleiben relative Markdown-Links; GitHub Pages wandelt sie beim Build in HTML-Links um.
 5. Änderungen committen und pushen.
 6. GitHub Pages baut die Markdown-Seiten als statische HTML-Seiten.
 
