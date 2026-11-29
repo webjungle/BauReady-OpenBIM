@@ -1,0 +1,6 @@
+title: BauReady Open-BIM
+description: Open-BIM-Standards, belegter BauReady-Stand und Roadmap
+theme: jekyll-theme-cayman
+markdown: kramdown
+exclude:
+  - README.md
