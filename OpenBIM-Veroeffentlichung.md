@@ -2,6 +2,8 @@
 layout: default
 ---
 
+<!-- openbim-source-hash: 27c91686a275a53a -->
+
 [← Zur Übersicht](./)
 
 # Veröffentlichung und Pflege
@@ -30,14 +32,13 @@ Das BauReady-Repository enthält den Anwendungscode und soll privat bleiben. Des
 
 ## 3. Veröffentlichung
 
-1. Die Quelle unter `wiki/openbim/` ändern und prüfen.
-2. Die Seiten in das öffentliche Dokumentations-Repository übertragen.
-3. `Home.md` wird dort zu `index.md`.
-4. Interne Links bleiben relative Markdown-Links; GitHub Pages wandelt sie beim Build in HTML-Links um.
-5. Änderungen committen und pushen.
-6. GitHub Pages baut die Markdown-Seiten als statische HTML-Seiten.
+1. Die Quelle unter `wiki/openbim/` ändern, prüfen und **committen**.
+2. Im BauReady-Repository `pnpm docs:openbim` ausführen.
+3. Das Skript prüft alle 14 Seiten und internen Links, erzeugt die Docs-Kopie, committet und pusht sie und prüft anschliessend den Pages-Build samt allen öffentlichen Seiten.
+4. `Home.md` wird in der Kopie zu `index.md`; interne Links bleiben relative Markdown-Links und werden von GitHub Pages in HTML-Links umgewandelt.
+5. Mit `pnpm docs:openbim:check` lässt sich die Quelle und die lokale Docs-Kopie prüfen, ohne etwas zu schreiben oder zu pushen.
 
-Die veröffentlichte Fassung ist eine Kopie. Änderungen werden zuerst in `wiki/openbim/` gemacht und danach übertragen. Es gibt keinen automatischen Sync.
+Die veröffentlichte Fassung ist eine Kopie. Änderungen werden zuerst in `wiki/openbim/` gemacht und danach über den Befehl übertragen. Der vollständige Sync verlangt eine saubere, committed Quelle und ein sauberes Docs-Repo.
 
 ## 4. Pflege
 

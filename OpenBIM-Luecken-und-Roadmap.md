@@ -2,6 +2,8 @@
 layout: default
 ---
 
+<!-- openbim-source-hash: 27c91686a275a53a -->
+
 [← Zur Übersicht](./)
 
 # Lücken und Roadmap
