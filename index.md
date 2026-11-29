@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<!-- openbim-source-hash: 27c91686a275a53a -->
+<!-- openbim-source-hash: 3f04a33a2bb28f4a -->
 
 # BauReady Open-BIM-Wiki
 
@@ -20,7 +20,7 @@ BauReady kann heute **einen Teil** von openBIM:
 
 BauReady hat heute **keine belegte Implementierung** für:
 
-- IDS 1.0, also die maschinenlesbare Prüfung von Informationsanforderungen.
+- IDS 1.0 als Produktfunktion; ein Worker-Kern mit XSD-Audit, sechs Facets und JSON existiert, aber API/Queue/UI und Abnahme fehlen.
 - bSDD-Referenzen und die Erhaltung von `IfcClassification`-/`IfcClassificationReference`-Daten.
 - BCF API 3.0 und die OpenCDE Foundation API.
 - eine vollständige ISO-19650-CDE mit Status/Suitability, Revisions- und Klassifikationsmetadaten sowie formalen Zustandswechseln.
@@ -35,7 +35,7 @@ BauReady hat heute **keine belegte Implementierung** für:
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Liest BauReady IFC?             | Ja, mehrere native Schemata; Vorschau und Kollision haben eigene Grenzen.                                                             |
 | Schreibt BauReady IFC?          | Ja, für IFC2X3, IFC4 und IFC4X3_ADD2 mit lokalen Placements. Keine Schema-Migration, keine Alignment-Geometrie.                       |
-| Prüft BauReady IDS?             | Nein. Es gibt keine `.ids`-Dateien, keinen Parser und keinen Checker im Arbeitsbaum.                                                  |
+| Prüft BauReady IDS?             | Teilweise: Worker-Kern mit XSD-Audit, sechs Facets und fail-closed JSON; keine API/Queue/UI und keine fachliche Abnahme.               |
 | Exportiert BauReady BCF?        | Ja, BCF-XML 3.0 mit XSD-Prüfung, Topics, Kommentaren, Kameras und Snapshots.                                                          |
 | Importiert BauReady BCF?        | Nein, kein BCF-Import und keine BCF-API.                                                                                              |
 | Nutzt BauReady bSDD?            | Nein. Der interne FDK-Katalog ist kein bSDD-Ersatz.                                                                                   |
@@ -58,8 +58,8 @@ BauReady hat heute **keine belegte Implementierung** für:
 | [Plan](OpenBIM-Plan.md)                                   | Auftrag, Kurzresultat, Standard-Matrix, Zielbild, Roadmap, Risiken und Abnahmegrenzen.     |
 | [Standards-Übersicht](OpenBIM-Standards.md)               | IFC, IDS, BCF, bSDD, Validierung, ISO 19650, LOIN und IDM; was normativ ist und was nicht. |
 | [IFC](OpenBIM-IFC.md)                                     | IFC 4.3, Schemata, MVD, Dateiformate und die belegte BauReady-Teilmenge.                   |
-| [IDS](OpenBIM-IDS.md)                                     | IDS 1.0, Aufbau, Prüfung versus Audit, Softwareliste und die BauReady-Lücke.               |
-| [IDS-1.0-MVP](OpenBIM-IDS-MVP.md)                         | Konkreter MVP-Plan: Umfang, Architektur, API, UI, Testmatrix, Risiken und Abnahme.         |
+| [IDS](OpenBIM-IDS.md)                                     | IDS 1.0, Aufbau, Prüfung versus Audit, Softwareliste und der BauReady-Stand.               |
+| [IDS-1.0-MVP](OpenBIM-IDS-MVP.md)                         | MVP-Plan und Worker-Kern-Stand: Umfang, Architektur, API, UI, Testmatrix, Risiken, Abnahme. |
 | [BCF](OpenBIM-BCF.md)                                     | BCF-XML 3.0, BCF API 3.0, OpenCDE und der belegte Export ohne Import.                      |
 | [IFC-Validierung](OpenBIM-IFC-Validierung.md)             | buildingSMART Validation Service, lokale Prüfgrenzen und der Unterschied zu IDS.           |
 | [bSDD](OpenBIM-bSDD.md)                                   | Datenwörterbuch als Service, URI-Referenzen und die fehlende BauReady-Anbindung.           |

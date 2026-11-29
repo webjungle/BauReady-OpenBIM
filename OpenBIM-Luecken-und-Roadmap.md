@@ -2,14 +2,14 @@
 layout: default
 ---
 
-<!-- openbim-source-hash: 27c91686a275a53a -->
+<!-- openbim-source-hash: 3f04a33a2bb28f4a -->
 
 [← Zur Übersicht](./)
 
 # Lücken und Roadmap
 
 Stand: **29.11.2026**<br>
-Status: **Plan. Keine Implementierung, keine Zeitschätzung, keine Freigabe.**<br>
+Status: **Plan. IDS-Worker-Kern implementiert; Produktintegration, offizielle Testfälle und Abnahme offen. Keine Zeitschätzung, keine Freigabe.**<br>
 Grundsatz: Erst den belegbaren Nutzen schliessen, dann den Standardumfang erweitern.
 
 ## 1. Priorisierung
@@ -61,6 +61,8 @@ BauReady soll nur Aussagen machen, die durch Code und Tests belegt sind.
 Externe `.ids`-Dateien gegen IFC-Modelle prüfen und nachvollziehbare Ergebnisse liefern.
 
 **Detailplan:** [IDS-1.0-MVP](OpenBIM-IDS-MVP.md) mit Architektur, Testmatrix, Abnahmekriterien und ausdrücklichen Nicht-Zielen.
+
+**Stand 29.11.2026:** Der Worker-Kern ist vorhanden: lokales XSD-Bundle, Parser, sechs Facets, fail-closed Status, CLI-Operation `IDS`, JSON-Bericht und 20 synthetische Python-Tests. Noch offen sind API, Queue, Datenbank, UI, offizielle buildingSMART-Testfälle, IFC2X3/IFC4X3-Fixtures, Vererbungs-/Typobjekt-/Materiallayer-Fälle, Performance und die fachliche Abnahme. Die Aussage «BauReady ist IDS-konform» bleibt gesperrt.
 
 ### Umfang
 

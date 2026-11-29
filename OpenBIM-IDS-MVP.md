@@ -2,14 +2,14 @@
 layout: default
 ---
 
-<!-- openbim-source-hash: 27c91686a275a53a -->
+<!-- openbim-source-hash: 3f04a33a2bb28f4a -->
 
 [← Zur Übersicht](./)
 
-# IDS-1.0-MVP: Plan für einen belegbaren Checker
+# IDS-1.0-MVP: Plan und Worker-Kern für einen belegbaren Checker
 
 Stand: **29.11.2026**<br>
-Status: **Plan. Keine Implementierung, keine Migration, kein Deployment, keine Abnahme.**<br>
+Status: **Worker-Kern implementiert. XSD-Audit, Parser, sechs Facets, fail-closed Status, CLI-Operation `IDS` und eine synthetische Python-Testmatrix sind vorhanden. API, Queue, Datenbank und UI sowie die offiziellen buildingSMART-Testfälle und die fachliche Abnahme sind offen. Kein Deployment, keine Konformitätsaussage.**<br>
 Bezug: [IDS 1.0](OpenBIM-IDS.md) · [Lücken und Roadmap](OpenBIM-Luecken-und-Roadmap.md) · [BauReady-Abgleich](OpenBIM-BauReady-Abgleich.md)
 
 ## 1. Entscheidung
@@ -18,9 +18,43 @@ Der MVP prüft **externe IDS-1.0-Dateien gegen IFC-Modelle** und liefert einen r
 
 Die technische Kernentscheidung lautet:
 
-> Zuerst wird eine schmale, testbare Engine hinter einem eigenen Adapter gebaut. Kandidat ist `ifctester==0.8.5` passend zu `ifcopenshell==0.8.5`. Ob diese Engine den MVP trägt, entscheidet ein zeitlich begrenzter Spike mit Lizenz-, Abhängigkeits- und Testfallprüfung. Fällt der Spike durch, wird ein eigener Evaluator für den dokumentierten MVP-Umfang gebaut; es werden nicht zwei Engines parallel gepflegt.
+> Der P0-Spike mit `ifctester==0.8.5` wurde in einer isolierten Umgebung durchgeführt. `ifctester` wird **nicht** als Laufzeitabhängigkeit übernommen. Der Worker verwendet einen eigenen, kleinen Evaluator auf Basis von `ifcopenshell==0.8.5` und `lxml`; die offizielle IDS-1.0-XSD wird lokal gebündelt und ohne Netzwerk aufgelöst.
 
-Damit wird weder eine Bibliothek blind übernommen noch ein komplexer IDS-Evaluator ohne Not neu erfunden.
+Gründe gegen `ifctester` als Laufzeitengine:
+
+- Die Lizenz ist LGPL-3.0+; eine Freigabe für Worker und Weitergabe liegt nicht vor.
+- Der Spike brachte 29 zusätzliche Pakete und damit unnötige Angriffs- und Wartungsfläche.
+- `ifctester` liefert keine explizite fail-closed-`UNSUPPORTED`-Semantik; mindestens eine XSD-Restriction (`totalDigits`) wurde still ignoriert.
+- Die offizielle IDS-XSD prüft strukturell, aber nicht jede fachliche Semantik; eine eigene, dokumentierte Auswertung ist für den MVP transparenter.
+
+Der eigene Evaluator ist kein Versprechen vollständiger IDS-Konformität. Er deckt den unten dokumentierten MVP-Kern ab und markiert alles andere als `UNSUPPORTED`.
+
+### 1.1 Implementierungsstand 29.11.2026
+
+**Vorhanden:**
+
+- offizielle `ids.xsd` und die benötigten W3C-Importe liegen unverändert unter `apps/ifc_worker/bauready_ifc/ids/schemas/`; die SHA-256-Werte aller gebündelten Schemas werden beim Laden geprüft,
+- lokaler Resolver ohne Netzwerk, DTD- oder externe Entity-Auflösung,
+- XSD-Audit mit Zeile/Spalte bei Strukturfehlern,
+- Parser für `info`, Specifications, Applicability und Requirements,
+- alle sechs Facets: Entity, Attribute, Property, Classification, Material, PartOf,
+- Applicability-Cardinality `required`/`optional`/`prohibited`, Requirements-Cardinality `required`/`optional`/`prohibited`,
+- Restrictions für Enumeration, Pattern, Bounds und Length; unbekannte Restrictions werden `UNSUPPORTED`,
+- Ergebnis pro Specification und Objekt mit GlobalId, Status und Begründung,
+- deterministischer JSON-Bericht mit IDS-Hash, IFC-Hash, Engine- und Schema-Version, ohne lokale Pfade,
+- Worker-CLI-Operation `IDS` mit Request-/Result-Datei und `IDS_RESULT`-Artefakt,
+- synthetische Python-Testmatrix in `apps/ifc_worker/tests/test_ids.py` (20 Tests am 29.11.2026).
+
+**Noch offen:**
+
+- API, Queue-Modus, Datenbanktabellen/Constraints und UI,
+- offizielle buildingSMART-IDS-Testcases als externe Fixtures,
+- synthetische IFC2X3- und IFC4X3-ADD2-Modelle; aktuell ist die Testmatrix IFC4-basiert,
+- Property-Vererbung, Typobjekte und Materiallayer als eigene Fixtures,
+- Performance-/Speichertest auf dem Worker-Profil,
+- fachliche Abnahme durch Luca und Claim-Review.
+
+Der Worker-Kern ist damit ein belegbarer technischer Zwischenstand, **kein** fertiger Produktpfad und **keine** IDS-Zertifizierung.
 
 ## 2. Ziel und Nicht-Ziel
 
@@ -141,45 +175,40 @@ Zusätzlich gibt es auf Laufebene `INVALID_IDS`, `MODEL_ERROR` und `ENGINE_ERROR
 
 ## 4. Architektur
 
-### 4.1 Engine-Adapter
+### 4.1 Engine-Schnittstelle
 
-Die Fachlogik wird hinter einer kleinen Schnittstelle gekapselt:
+Die Fachlogik liegt im Worker-Kern:
 
 ```text
-IdsEngine.evaluate(spec, model, options) -> IdsResult
+parse_ids(bytes) -> IdsDocument
+evaluate(document, model_path) -> report
+run_ids(request, output_dir) -> WorkerResult
 ```
 
-Der Adapter ist dafür verantwortlich, die Engine-Ausgabe in das BauReady-Ergebnisformat zu übersetzen. Die API und die UI kennen keine `ifctester`-Objekte.
+`run_ids` prüft Hashes und Dateigrenzen, ruft Parser und Evaluator auf und schreibt das `IDS_RESULT`-JSON. Die API und die UI kennen keine Evaluator-Objekte, nur das Ergebnisformat. Es gibt bewusst keinen `ifctester`-Adapter.
 
-**Kandidat:** `ifctester==0.8.5`.
+**Entscheid:** eigener Evaluator, keine `ifctester`-Laufzeitabhängigkeit.
 
-Gründe:
+Der Spike prüfte `ifctester==0.8.5` mit `ifcopenshell==0.8.5`. Die Bibliothek unterstützt alle sechs Facets, erfüllt aber die fail-closed-Anforderung nicht ausreichend und bringt eine ungeklärte LGPL-3.0+-Nutzung sowie 29 zusätzliche Pakete mit. Der eigene Evaluator ist bewusst schmal:
 
-- unterstützt IDS-Parsing, IFC-Prüfung und Berichte,
-- ist zeitlich passend zu `ifcopenshell==0.8.5`,
-- bietet eine Referenz für die offiziellen IDS-Testfälle.
-
-Vor der Übernahme zu klären:
-
-- Lizenz: Das Projekt steht unter LGPL-3.0+; die Nutzung im Server-Worker und eine mögliche Weitergabe brauchen eine rechtliche Freigabe.
-- Abhängigkeiten: `ifctester` 0.8.5 deklariert unter anderem `ifcopenshell`, `xmlschema`, `numpy`, `odfpy`, `pystache`, `bcf-client` und `flask`. Für den MVP werden nur die tatsächlich benötigten Module installiert; `ifcopenshell` bleibt auf `0.8.5` gepinnt.
-- Ergebnisdetail: Es muss pro Objekt eine GlobalId und eine nachvollziehbare Begründung liefern, nicht nur eine Summenzahl.
-- Testabdeckung: Die offiziellen Testfälle müssen reproduzierbar laufen.
-
-Wenn der Spike scheitert, wird die Engine nicht «irgendwie» passend gemacht. Dann wird der Evaluator für den oben definierten MVP-Umfang selbst implementiert, mit denselben Fixtures und derselben Abnahme.
+- `ifcopenshell` bleibt die einzige IFC-Laufzeitbasis; `lxml` ist bereits im Lockfile.
+- Jede nicht sicher auswertbare Facette, Restriction, Relation oder IFC-Version wird `UNSUPPORTED`.
+- Es gelangen keine Engine-Objekte an API oder UI; der Worker liefert nur das JSON-Ergebnis.
+- Die offiziellen Testfälle bleiben eine spätere, separate Fixture-Aufgabe; die aktuelle Matrix ist synthetisch.
 
 ### 4.2 Komponenten
 
 | Komponente                   | Aufgabe                                                                  |
 | ---------------------------- | ------------------------------------------------------------------------ |
-| `bauready_ifc/ids/spec.py`   | XML lesen, XSD validieren, in interne Spezifikationsstruktur übersetzen. |
-| `bauready_ifc/ids/engine.py` | Engine-Adapter und Facet-Auswertung.                                     |
-| `bauready_ifc/ids/report.py` | Deterministisches JSON, Summen, Diagnosen.                               |
-| `bauready_ifc/ids/schemas/`  | Offizielles IDS-1.0-XSD und benötigte Imports, lokal und mit Checksumme. |
-| `apps/worker/index.ts`       | Queue-Modus `IDS`, Staging von Modell und IDS, Fortschritt und Artefakt. |
-| `packages/ifc-checks`        | Job-Vertrag, Start/Liste/Ergebnis, Idempotenz, Audit.                    |
-| `app/api/v1/ids-*`           | Upload, Start, Status und Ergebnis.                                      |
-| `app/app/models/ids`         | Upload, Lauf-Liste, Ergebnisansicht.                                     |
+| `bauready_ifc/ids/spec.py`     | XML lesen, XSD validieren, in interne Spezifikationsstruktur übersetzen. |
+| `bauready_ifc/ids/evaluate.py` | Facet-Auswertung, Cardinality und deterministischer Bericht.             |
+| `bauready_ifc/ids/__init__.py` | `run_ids`: Hashes prüfen, Bericht schreiben, Worker-Ergebnis bauen.       |
+| `bauready_ifc/ids/schemas/`    | Offizielles IDS-1.0-XSD, Importe, Quelle und Checksummen.                |
+| `bauready_ifc/cli.py`          | Operation `IDS` dispatcht den Worker-Kern.                               |
+| `apps/worker/index.ts`         | **Offen:** Queue-Modus `IDS`, Staging, Fortschritt und Artefakt.           |
+| `packages/ifc-checks`          | **Offen:** Job-Vertrag, Start/Liste/Ergebnis, Idempotenz, Audit.          |
+| `app/api/v1/ids-*`             | **Offen:** Upload, Start, Status und Ergebnis.                           |
+| `app/app/models/ids`           | **Offen:** Upload, Lauf-Liste, Ergebnisansicht.                          |
 
 ### 4.3 Datenfluss
 
@@ -363,7 +392,7 @@ Regeln:
 
 ### 6.3 Offizielle Testfälle
 
-Die buildingSMART-IDS-Testfälle unter `Documentation/ImplementersDocumentation/TestCases` werden als externe Fixtures verwendet. Wichtig:
+Die buildingSMART-IDS-Testfälle unter `Documentation/ImplementersDocumentation/TestCases` **sollen** als externe Fixtures verwendet werden; am 29.11.2026 ist dieser Schritt noch offen. Wichtig:
 
 - Nicht jeder Testfall hat eine maschinenlesbare Erwartung.
 - Erwartungen werden im Repository pro Fall dokumentiert.
@@ -399,18 +428,18 @@ Gemessen wird auf dem bestehenden Worker-Profil, nicht geschätzt:
 
 ### 7.1 Technisch
 
-- [ ] Offizielles IDS-1.0-XSD lokal und ohne Netzwerk validiert.
-- [ ] Alle sechs Facets mit positiven und negativen Fixtures belegt.
-- [ ] Enumeration, Pattern, Bounds und Length getestet.
-- [ ] Required/optional/prohibited auf Applicability und Requirements getestet.
-- [ ] IFC2X3, IFC4 und IFC4X3_ADD2 getestet.
+- [x] Offizielles IDS-1.0-XSD lokal und ohne Netzwerk validiert (synthetische Tests).
+- [ ] Alle sechs Facets mit positiven und negativen Fixtures belegt (positiv vorhanden; negative noch nicht für jedes Facet).
+- [x] Enumeration, Pattern, Bounds und Length getestet; nicht unterstützte Restriction wird `UNSUPPORTED`.
+- [x] Required/optional/prohibited auf Applicability und Requirements getestet.
+- [ ] IFC2X3, IFC4 und IFC4X3_ADD2 getestet (aktuell IFC4).
 - [ ] Vererbung, Typobjekte und Materiallayer getestet.
-- [ ] `UNSUPPORTED` wird nie als `PASS` gezählt.
-- [ ] Determinismus-Test bestanden.
-- [ ] XSD-Fehler nennen Zeile und Spalte.
+- [x] `UNSUPPORTED` wird nie als `PASS` gezählt.
+- [x] Determinismus-Test bestanden.
+- [x] XSD-Fehler nennen Zeile und Spalte (synthetischer Negativtest prüft die Fehlerliste).
 - [ ] Upload-, Rechte-, Origin- und Idempotenzfälle bestanden.
-- [ ] Kein Netzwerkzugriff beim Audit und bei der Auswertung.
-- [ ] Engine- und Schema-Versionen im Bericht.
+- [x] Kein Netzwerkzugriff beim Audit und bei der Auswertung (lokaler Resolver, DTD/Entity-Sperre).
+- [x] Engine- und Schema-Versionen im Bericht.
 
 ### 7.2 Fachlich
 
@@ -422,9 +451,9 @@ Gemessen wird auf dem bestehenden Worker-Profil, nicht geschätzt:
 
 ### 7.3 Rechtlich und betrieblich
 
-- [ ] Lizenz von `ifctester` und der Testfixtures geprüft.
-- [ ] Neue Python-Abhängigkeiten sind gepinnt und im Lockfile.
-- [ ] Keine unnötigen Laufzeitabhängigkeiten im Worker.
+- [x] Lizenz von `ifctester` geprüft; keine Laufzeitübernahme. Die Lizenz/Provenienz der gebündelten IDS-XSD ist in `schemas/SOURCE.md` dokumentiert.
+- [x] Keine neuen Python-Abhängigkeiten; `lxml` und `ifcopenshell` sind bereits gepinnt.
+- [x] Keine unnötigen Laufzeitabhängigkeiten im Worker.
 - [ ] Migrationsplan für `ids_specs` und den Mode-Constraint ist reviewt.
 - [ ] Rollback: neuer Mode und neue Tabelle bleiben additiv; bestehende CHECK-/BCF-Läufe werden nicht verändert.
 
@@ -434,22 +463,22 @@ Die Grössen sind relativ, keine Kalenderzusage.
 
 | Phase  | Inhalt                                                                                         | Ergebnis / Gate                                                                    |
 | ------ | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| **P0** | Spike: `ifctester==0.8.5` mit IfcOpenShell 0.8.5, Lizenz, offizielle Testfälle, Ergebnisdetail | ADR: Engine übernehmen oder eigener Evaluator. Ohne Gate keine P2-Implementierung. |
-| **P1** | IDS-Upload, XSD-Bundle, struktureller Lint, `ids_specs`, UI-Liste                              | Ungültige IDS wird sauber abgelehnt; gültige IDS ist unveränderlich gespeichert.   |
-| **P2** | Engine-Adapter, sechs Facets, Restrictions, Ergebnisformat, Fixtures                           | Fachliche Testmatrix grün; `UNSUPPORTED` sichtbar.                                 |
+| **P0** | Spike: `ifctester==0.8.5` mit IfcOpenShell 0.8.5, Lizenz, offizielle Testfälle, Ergebnisdetail | **Entscheid getroffen:** eigener Evaluator; `ifctester` ist keine Laufzeitabhängigkeit. Offizielle Testfälle bleiben offen. |
+| **P1** | IDS-Upload, XSD-Bundle, struktureller Lint, `ids_specs`, UI-Liste                              | **Offen:** Worker-Kern vorhanden; API/DB/UI noch nicht.                              |
+| **P2** | Engine-Adapter, sechs Facets, Restrictions, Ergebnisformat, Fixtures                           | **Teilweise:** sechs Facets, Restrictions und synthetische Fixtures vorhanden; offizielle Fixtures/Abnahme offen. |
 | **P3** | Queue-Modus `IDS`, Worker-Staging, API, Idempotenz, Audit                                      | Ende-zu-Ende-Lauf über API und Worker; Abbruch und Retry getestet.                 |
 | **P4** | UI für Lauf und Ergebnis, Filter, Download                                                     | Ergebnis ohne falsche Grün-Darstellung; keine Authoring-Funktion.                  |
 | **P5** | Härtung, Performance, Sicherheit, Doku, Claim-Review                                           | Abnahmekriterien erfüllt; Luca-Freigabe; Wiki aktualisiert.                        |
 | **P6** | Optional: BCF-XML-3.0 für IDS-Findings                                                         | Nur nach MVP und separater Abnahme; keine «Pass»-Topics.                           |
 
-**Reihenfolge:** P0 ist ein echtes Gate. Wenn die Engine nicht trägt, wird P2 mit dem eigenen Evaluator geplant, nicht mit einer ungeprüften Bibliothek.
+**Reihenfolge:** P0 ist ein echtes Gate. Das Gate ist entschieden: eigener Evaluator. Der Worker-Kern aus P2 ist für den dokumentierten Umfang vorhanden; P1/P3/P4/P5 bleiben Produkt- und Abnahmeaufgaben. Die Testmatrix ist synthetisch und ersetzt weder die offiziellen buildingSMART-Testfälle noch Lucas fachliche Abnahme.
 
 ## 9. Risiken
 
 | Risiko                                            | Wirkung                             | Gegenmassnahme                                                                           |
 | ------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
 | Falsches `PASS` durch stilles Überspringen        | Falsche Freigabe, Vertrauensverlust | Fail-closed; `UNSUPPORTED` explizit; kein `PASS` ohne geprüfte Anforderung.              |
-| `ifctester` ist lizenzrechtlich nicht freigegeben | Projektblocker                      | P0-Gate; Alternative eigener Evaluator; keine vorschnelle Integration.                   |
+| Ungeprüfte Engine-Übernahme                       | Lizenz- oder Fail-open-Risiko        | P0-Gate; Entscheid eigener Evaluator; keine `ifctester`-Laufzeitabhängigkeit.            |
 | Abhängigkeitskonflikt mit IfcOpenShell 0.8.5      | Worker instabil                     | Isolierter Spike, Constraints, `ifcopenshell==0.8.5` pinnen, keine ungeprüften Upgrades. |
 | Property-Vererbung/Typobjekte falsch              | Falsche Ergebnisse                  | Synthetische Vererbungsfälle, Ergebnisse pro Objekt, Abnahme durch Luca.                 |
 | Einheiten oder Datentypen falsch interpretiert    | Falsche Bounds/Values               | Einheiten-Fixtures; nicht sichere Fälle `UNSUPPORTED`.                                   |
@@ -461,7 +490,7 @@ Die Grössen sind relativ, keine Kalenderzusage.
 
 ## 10. Offene Entscheidungen
 
-1. **Engine:** Ist die LGPL-3.0+-Lizenz von `ifctester` für den Worker und eine mögliche Weitergabe akzeptabel? Falls nein, eigener Evaluator oder alternative Engine.
+1. **Engine:** Entschieden: eigener Evaluator, `ifctester` ist keine Laufzeitabhängigkeit. Eine spätere Alternative wäre nur nach neuem Lizenz- und Fail-closed-Nachweis zulässig.
 2. **BCF:** Bleibt BCF im MVP ausdrücklich aussen vor? Empfehlung: ja, P6.
 3. **Offizielle Testfälle:** Welche Teilmenge wird vertraglich abgenommen, und wer dokumentiert die Erwartungen?
 4. **Einheiten:** Welche Einheitenumrechnungen sind im MVP zwingend, welche werden `UNSUPPORTED`?

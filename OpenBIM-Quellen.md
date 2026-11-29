@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<!-- openbim-source-hash: 27c91686a275a53a -->
+<!-- openbim-source-hash: 3f04a33a2bb28f4a -->
 
 [← Zur Übersicht](./)
 
@@ -54,6 +54,9 @@ Zweck: Nachvollziehbare Quellen für die Wiki. Keine Quelle wird als Zertifizier
 | ---------------------------------------------- | -------------------------------------------------------------------------- |
 | `apps/ifc_worker/bauready_ifc/engine.py`       | IFC-Schemata, Analyse, lokale Validierung, Ausgabeprüfung.                 |
 | `apps/ifc_worker/bauready_ifc/bcf.py`          | BCF-XML-3.0-Export, XSD-Validierung, Topics/Viewpoints/Snapshots.          |
+| `apps/ifc_worker/bauready_ifc/ids/spec.py`     | IDS-1.0-XSD-Audit, Parser, Restrictions und Cardinality.                    |
+| `apps/ifc_worker/bauready_ifc/ids/evaluate.py` | Sechs IDS-Facets, PartOf-Rekursion und deterministischer JSON-Bericht.     |
+| `apps/ifc_worker/bauready_ifc/ids/schemas/`    | Offizielle IDS-1.0-XSD und W3C-Importe; Quelle und Hashes in `SOURCE.md`.   |
 | `apps/ifc_worker/requirements.lock`            | IfcOpenShell 0.8.5, lxml, cadquery-ocp und weitere Laufzeitabhängigkeiten. |
 | `docs/ifc-coordination/capability-matrix.json` | Unterstützte und blockierte Platzierungsfälle.                             |
 | `docs/ifc-coordination/architecture.md`        | IFC-Transformationsmodell, Validierungsgrenzen, Sicherheitsgrenzen.        |
@@ -66,7 +69,7 @@ Zweck: Nachvollziehbare Quellen für die Wiki. Keine Quelle wird als Zertifizier
 - **ISO-Volltexte nicht gelesen.** Die ISO-Normen sind kostenpflichtig. Die Einordnung stützt sich auf offizielle Abstracts, ISO-Katalogeinträge, nationale Anhänge und öffentliche Guidance. Für eine vertragliche oder zertifizierungsrelevante Aussage müssen die Volltexte beschafft und fachlich geprüft werden.
 - **IDC-Seiten sind JavaScript-/Navigationslastig.** Die Seiten `open-bim-standards`, `warum-open-bim` und `bim-workflow` lieferten beim Abruf überwiegend Navigation. Verwendet wurde die PDF-Modellierungsempfehlung sowie die Über-seiten von IDC/openbim.ch.
 - **Keine privaten Modelle.** Es wurden keine echten Projektmodelle gelesen, kopiert oder getestet.
-- **Keine neuen Testreihen.** Für diesen Auftrag wurden keine Builds, Tests oder Browserabläufe ausgeführt. Die bestehenden Nachweise in `docs/ifc-coordination/` bleiben datiert und werden hier nur eingeordnet.
+- **Synthetische IDS-Tests.** Für den IDS-Worker-Kern wurden am 29.11.2026 gezielte Python-Tests mit synthetischen IFC4/IDS-Fixtures ausgeführt. Es wurden keine Builds, Browserabläufe oder nativen Abnahmen ausgeführt. Die bestehenden Nachweise in `docs/ifc-coordination/` bleiben datiert und werden hier nur eingeordnet.
 - **Veröffentlichung als statische Seite.** Die Dokumentation wird über GitHub Pages veröffentlicht; das GitHub-Wiki wird nicht verwendet.
 
 ## 6. Pflege der Quellen

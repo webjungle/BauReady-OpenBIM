@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<!-- openbim-source-hash: 27c91686a275a53a -->
+<!-- openbim-source-hash: 3f04a33a2bb28f4a -->
 
 [← Zur Übersicht](./)
 
@@ -70,15 +70,16 @@ Für BauReady bedeutet das: Ein Eintrag in dieser Liste wäre **kein** Nachweis.
 
 Im Arbeitsbaum vom 29.11.2026 gibt es:
 
-- keine `.ids`-Dateien,
-- keinen IDS-Parser,
-- keinen IDS-XSD-Audit,
-- keinen IFC-Evaluator für IDS-Spezifikationen,
-- keinen IDS-Bericht und keine IDS-BCF-Verknüpfung.
+- einen IDS-Worker-Kern unter `apps/ifc_worker/bauready_ifc/ids/`,
+- einen lokalen IDS-1.0-XSD-Audit mit gebündelten Schemas,
+- einen Parser für Applicability und Requirements,
+- einen IFC-Evaluator für die sechs IDS-Facets und die dokumentierten Restrictions,
+- einen deterministischen JSON-Bericht und die CLI-Operation `IDS`,
+- synthetische IFC4/IDS-Tests; keine offiziellen buildingSMART-Testfälle und keine API/Queue/DB/UI.
 
-Die IFC-Basis ist vorhanden: IfcOpenShell 0.8.5, Zugriff auf Entitäten, Properties, Klassifikationen und Materialien. Damit ist ein IDS-Checker technisch nahe, aber **nicht implementiert**.
+Die IFC-Basis ist vorhanden: IfcOpenShell 0.8.5, Zugriff auf Entitäten, Properties, Klassifikationen und Materialien. Der Worker-Kern ist ein belegbarer Zwischenstand, aber **kein Produktpfad**.
 
-**BauReady ist heute nicht IDS-konform und führt keine IDS-Prüfung durch.** Ein Implementierungsnachweis existiert nicht.
+**BauReady ist heute nicht IDS-konform und führt noch keine IDS-Prüfung als Produktfunktion durch.** Der Worker-Kern allein ist kein Implementierungsnachweis für Konformität.
 
 ## 7. Minimaler IDS-Checker für BauReady
 

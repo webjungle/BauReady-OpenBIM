@@ -2,14 +2,14 @@
 layout: default
 ---
 
-<!-- openbim-source-hash: 27c91686a275a53a -->
+<!-- openbim-source-hash: 3f04a33a2bb28f4a -->
 
 [← Zur Übersicht](./)
 
 # Open-BIM-Standards: Plan und BauReady-Abgleich
 
 Stand: **29.11.2026**<br>
-Status: **Plan und Analyse. Keine Implementierung, keine Migration, kein Deployment, keine Konformitätserklärung.**<br>
+Status: **Plan und Analyse. IDS-Worker-Kern implementiert; API/Queue/DB/UI, offizielle Testfälle und fachliche Abnahme offen. Keine Migration, kein Deployment, keine Konformitätserklärung.**<br>
 Grundlage: Arbeitsbaum `docs/sbb-ifc-einbauplan`, BauReady-Code und die auf [Quellen](OpenBIM-Quellen.md) genannten offiziellen Dokumente.
 
 ## 1. Auftrag
@@ -30,8 +30,8 @@ Das Ergebnis ist **kein Zertifizierungsaudit**. Es ist eine belegbasierte Stando
 
 | Frage                                    | Antwort                                                                                                                                                                                            |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Haben wir alles sauber berücksichtigt?   | **Nein.** IFC und BCF sind in einer Teilmenge belegt; IDS, bSDD, BCF API, offizieller IFC-Validator, MVD und eine vollständige ISO-19650-CDE fehlen.                                               |
-| Weichen wir von Standards ab?            | **Teilweise.** Es gibt bewusste Begrenzungen (z. B. keine Alignment-Geometrie) und echte Lücken (z. B. keine IDS-Prüfung). Das ist nicht dasselbe.                                                 |
+| Haben wir alles sauber berücksichtigt?   | **Nein.** IFC und BCF sind in einer Teilmenge belegt; IDS ist als Worker-Kern vorhanden, aber nicht als Produktpfad; bSDD, BCF API, offizieller IFC-Validator, MVD und eine vollständige ISO-19650-CDE fehlen. |
+| Weichen wir von Standards ab?            | **Teilweise.** Es gibt bewusste Begrenzungen (z. B. keine Alignment-Geometrie) und echte Lücken (z. B. kein IDS-Produktpfad). Das ist nicht dasselbe.                                                 |
 | Können wir «Open-BIM-konform» sagen?     | **Nein.** Diese Aussage wäre zu breit. Zulässig sind enge, belegte Sätze wie «BauReady exportiert BCF-XML 3.0» oder «BauReady liest IFC4.3 für Vorschau und Kollision mit dokumentierten Sperren». |
 | Was ist der grösste fachliche Hebel?     | **IDS 1.0.** Ohne IDS gibt es keine maschinenlesbare Prüfung der Informationsanforderungen, obwohl BauReady die IFC-Basis bereits hat.                                                             |
 | Was ist der grösste Infrastruktur-Hebel? | **IFC 4.3 Alignment/LinearPlacement.** Gerade im Schweizer Infrastruktur- und Tunnelbau sind lineare Trassen und Achsen relevant; der sichere Schreibpfad blockiert sie heute.                     |
@@ -67,8 +67,10 @@ Die folgenden Punkte sind am 29.11.2026 im Arbeitsbaum belegt. Sie sind **techni
 
 ### 3.4 IDS, bSDD und CDE
 
-- Es gibt keine `.ids`-Dateien im Arbeitsbaum.
-- Es gibt keine Treffer für `Information Delivery Specification`, `bSDD`, `IfcClassification`, `IfcClassificationReference`, `opencde`, `BCF-API` oder `BCF API` im geprüften Anwendungscode.
+- Der IDS-Worker-Kern liegt unter `apps/ifc_worker/bauready_ifc/ids/`: lokales XSD-Bundle, Parser, sechs Facets, fail-closed Status und deterministischer JSON-Bericht.
+- Die CLI-Operation `IDS` verarbeitet eine Request-Datei und schreibt ein `IDS_RESULT`-JSON-Artefakt. Queue-Modus, API, Datenbanktabellen und UI fehlen noch.
+- Es gibt weiterhin keine gepflegten `.ids`-Projektdateien im Arbeitsbaum; die Tests erzeugen synthetische IDS-Dokumente und ein synthetisches IFC4-Modell.
+- Es gibt keine Treffer für `bSDD`, `opencde`, `BCF-API` oder `BCF API` im geprüften Anwendungscode. `IfcClassification`/`IfcClassificationReference` werden im IDS-Checker gelesen, aber nicht als bSDD-Resolver verwendet.
 - Die Projektablage unter `docs/ifc-coordination/studies-and-library.md` bietet Ordner, feste Revisionen, Hashes, Rechte, Gastzugänge, Kommentare, Freigaben und Audit.
 - Eine formale ISO-19650-CDE mit Status/Suitability, Revisions- und Klassifikationsmetadaten, WIP-/Shared-/Published-/Archived-Zuständen und dokumentierten Übergängen ist daraus nicht ableitbar.
 
@@ -87,7 +89,7 @@ Die folgenden Punkte sind am 29.11.2026 im Arbeitsbaum belegt. Sie sind **techni
 - Die ISO-Volltexte (insbesondere ISO 19650-1/-2, ISO 16739-1, ISO 7817-1) wurden **nicht** gekauft oder vollständig gelesen. Die Einordnung stützt sich auf offizielle ISO-Abstracts, nationale Anhänge und öffentliche Zusammenfassungen.
 - Die IDC-Seiten `open-bim-standards`, `warum-open-bim`, `bim-workflow` liefern per Web-Abruf überwiegend Navigation. Verwendet wurde die PDF-Modellierungsempfehlung V1.1 für ArchiCAD sowie die IDC-/openbim.ch-Über-seiten.
 - Es wurden **keine echten Projektmodelle** gelesen, kopiert oder getestet. Alle Aussagen zur Laufzeit oder Geometrie bleiben synthetisch bzw. dokumentationsbasiert.
-- Es wurden **keine Testreihen, Builds oder Browserabläufe** für diesen Auftrag ausgeführt. Die bestehenden Nachweise in `docs/ifc-coordination/` bleiben datierte technische Nachweise, keine neue Abnahme.
+- Für den IDS-Worker-Kern wurden am 29.11.2026 gezielte synthetische Python-Tests ausgeführt. Es wurden **keine Browserabläufe, Builds oder nativen Abnahmen** für diesen Auftrag ausgeführt. Die bestehenden Nachweise in `docs/ifc-coordination/` bleiben datierte technische Nachweise, keine neue Abnahme.
 - Die Veröffentlichung erfolgt als statische GitHub-Pages-Site. Das GitHub-Wiki wird wegen der Free-Plan-Grenze für private Repositories nicht verwendet.
 
 ## 5. Standard-Matrix
@@ -95,7 +97,7 @@ Die folgenden Punkte sind am 29.11.2026 im Arbeitsbaum belegt. Sie sind **techni
 | Standard / Dienst                | Version / Status                                     | Was er regelt                                                              | BauReady heute                                                                                            | Einordnung                       |
 | -------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | **IFC**                          | IFC 4.3.2.0; ISO 16739-1:2024                        | Offenes Datenschema für Bauwerksinformationen                              | Liest IFC2X3/IFC4/IFC4X1/IFC4X2/IFC4X3-Varianten; schreibt IFC2X3/IFC4/IFC4X3_ADD2 mit lokalen Placements | **Teilweise**                    |
-| **IDS**                          | 1.0, offizieller Standard seit 01.06.2024            | Maschinenlesbare Informationsanforderungen und IFC-Prüfung                 | Keine Implementierung                                                                                     | **Offen**                        |
+| **IDS**                          | 1.0, offizieller Standard seit 01.06.2024            | Maschinenlesbare Informationsanforderungen und IFC-Prüfung                 | Worker-Kern: XSD-Audit, sechs Facets, JSON; API/Queue/DB/UI offen                                       | **Teilweise**                    |
 | **BCF-XML**                      | 3.0                                                  | Dateibasierter Austausch von Issues, Viewpoints, Kommentaren und Snapshots | Export, XSD-validiert                                                                                     | **Teilweise**                    |
 | **BCF API**                      | 3.0, OpenCDE-Foundation-API                          | REST-/JSON-Austausch von BCF-Issues zwischen Anwendungen                   | Keine Implementierung                                                                                     | **Offen**                        |
 | **bSDD**                         | Service, keine Norm                                  | Datenwörterbuch mit Klassen-/Property-Definitionen und URIs                | Keine Anbindung                                                                                           | **Offen**                        |
@@ -116,7 +118,7 @@ Diese Unterscheidung ist zentral, weil sie verhindert, dass jede fehlende Funkti
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | **Bewusste Begrenzung** | Kein Standardverstoss, aber eine mögliche Projektlücke. Die Grenze ist dokumentiert und der Code verweigert den Fall, statt falsche Geometrie zu erzeugen. | IFC4.3-Alignment, Grid-/LinearPlacement, Spiegelung, ungeklärte CRS.                   |
 | **Teilfähigkeit**       | Ein Teil des Standards ist implementiert und belegt; der Rest ist offen.                                                                                   | IFC lesen/schreiben, BCF-XML-Export, lokale IFC-Schema-Prüfung.                        |
-| **Echte Lücke**         | Der Standard wird für die BauReady-Zielaufgabe benötigt, ist aber nicht implementiert.                                                                     | IDS-Prüfung, bSDD-Referenzen, BCF-Import/API, CDE-Metadaten.                           |
+| **Echte Lücke**         | Der Standard wird für die BauReady-Zielaufgabe benötigt, ist aber nicht oder nur als Worker-Kern implementiert.                                            | IDS-Produktpfad, bSDD-Referenzen, BCF-Import/API, CDE-Metadaten.                       |
 | **Falsche Aussage**     | Eine Konformität wird behauptet, obwohl der Nachweis fehlt.                                                                                                | «BauReady ist Open-BIM-konform», «IFC-zertifiziert», «IDS-konform», «BCF-API-konform». |
 
 ### 6.1 Bewusste Begrenzungen
@@ -128,7 +130,7 @@ Diese Unterscheidung ist zentral, weil sie verhindert, dass jede fehlende Funkti
 
 ### 6.2 Echte Lücken
 
-- **IDS:** keine Anforderungsprüfung, keine Berichte, keine BCF-Verknüpfung.
+- **IDS:** Worker-Kern vorhanden, aber keine API/Queue/DB/UI, keine offiziellen Testfälle, keine BCF-Verknüpfung und keine fachliche Abnahme.
 - **bSDD:** keine URI-Auflösung, keine Klassifikationserhaltung, keine IDS-`uri`-Unterstützung.
 - **BCF-Import/API:** kein Rückkanal, keine Zusammenarbeit in Echtzeit, keine OpenCDE-Anbindung.
 - **Offizieller IFC-Validator:** keine STEP-/Normregel-Prüfung im Umfang des Validation Service.

@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<!-- openbim-source-hash: 27c91686a275a53a -->
+<!-- openbim-source-hash: 3f04a33a2bb28f4a -->
 
 [← Zur Übersicht](./)
 
@@ -13,7 +13,7 @@ Zweck: Belegter Ist-Stand, bewusste Grenzen und echte Lücken in einer Tabelle. 
 
 ## 1. Ergebnis in einem Satz
 
-BauReady deckt **IFC-Verarbeitung und BCF-XML-Export in einer belegten Teilmenge** ab; **IDS, bSDD, BCF-API, der offizielle IFC-Validator, MVD und eine vollständige ISO-19650-CDE fehlen**. Damit ist BauReady **nicht als Ganzes Open-BIM-konform**.
+BauReady deckt **IFC-Verarbeitung, BCF-XML-Export und einen IDS-1.0-Worker-Kern in einer belegten Teilmenge** ab; **API/UI/Queue für IDS, bSDD, BCF-API, der offizielle IFC-Validator, MVD und eine vollständige ISO-19650-CDE fehlen**. Damit ist BauReady **nicht als Ganzes Open-BIM-konform**.
 
 ## 2. Evidenzmatrix
 
@@ -22,7 +22,7 @@ BauReady deckt **IFC-Verarbeitung und BCF-XML-Export in einer belegten Teilmenge
 | **IFC lesen**               | **Teilweise**                | `SUPPORTED_CHECK_SCHEMAS` in `apps/ifc_worker/bauready_ifc/engine.py`; `clash-checks.md`; `studies-and-library.md` | IFC2X3/IFC4/IFC4X1/IFC4X2/IFC4X3-Varianten für Vorschau/Kollision; keine Aussage über alle IFC-Funktionen. |
 | **IFC schreiben**           | **Teilweise**                | `SUPPORTED_SCHEMAS`; `generator.py`; `architecture.md`                                                             | IFC2X3/IFC4/IFC4X3_ADD2 mit lokalen Placements; keine Schema-Migration.                                    |
 | **IFC4.3-Infrastruktur**    | **Bewusst begrenzt**         | `capability-matrix.json`: Grid/Linear/Alignment blockiert                                                          | Für Trassen/Achsen heute nicht ausreichend; kein Alignment-View.                                           |
-| **IDS 1.0**                 | **Offen**                    | Keine `.ids`-Dateien, kein Parser, kein Evaluator                                                                  | Keine maschinenlesbare Prüfung der Informationsanforderungen.                                              |
+| **IDS 1.0**                 | **Teilweise (Worker-Kern)**  | `bauready_ifc/ids`: XSD-Audit, sechs Facets, fail-closed Status, JSON; synthetische Tests; CLI `IDS`                | Noch kein Produktpfad über API/Queue/DB/UI und keine fachliche Abnahme.                                  |
 | **BCF-XML 3.0 Export**      | **Teilweise**                | `bcf.py`: `VersionId="3.0"`, XSD-Validierung, Topics/Kommentare/Viewpoints/Snapshots                               | Dateiaustausch möglich; kein Rückkanal.                                                                    |
 | **BCF-Import**              | **Offen**                    | Kein Importpfad                                                                                                    | Fremd-BCF kann nicht zurückgelesen werden.                                                                 |
 | **BCF API 3.0 / OpenCDE**   | **Offen**                    | Keine API-Endpunkte, keine Foundation API                                                                          | Keine Echtzeit-Zusammenarbeit mit Fremdsystemen.                                                           |
@@ -48,10 +48,10 @@ BauReady deckt **IFC-Verarbeitung und BCF-XML-Export in einer belegten Teilmenge
 
 | Unzulässige Aussage                        | Grund                                                            |
 | ------------------------------------------ | ---------------------------------------------------------------- |
-| «BauReady ist Open-BIM-konform.»           | Keine IDS-, bSDD-, BCF-API-, CDE- oder Zertifizierungsabdeckung. |
+| «BauReady ist Open-BIM-konform.»           | IDS nur als Worker-Kern; keine bSDD-, BCF-API-, CDE- oder Zertifizierungsabdeckung. |
 | «BauReady ist IFC-zertifiziert.»           | Keine buildingSMART-Zertifizierung.                              |
 | «BauReady unterstützt IFC4.3 vollständig.» | Alignment/LinearPlacement/GridPlacement blockiert.               |
-| «BauReady ist IDS-konform.»                | Keine IDS-Implementierung.                                       |
+| «BauReady ist IDS-konform.»                | Kein Produktpfad, keine offiziellen Testfälle, keine Abnahme; ein Worker-Kern allein ist keine Konformität. |
 | «BauReady ist BCF-3.0-konform.»            | Ohne Qualifier falsch; nur XML-Export ist teilweise belegt.      |
 | «BauReady ist BCF-API-konform.»            | Keine API.                                                       |
 | «BauReady ist bSDD-konform.»               | Keine bSDD-Anbindung.                                            |
@@ -64,18 +64,18 @@ BauReady deckt **IFC-Verarbeitung und BCF-XML-Export in einer belegten Teilmenge
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | **Bewusste Begrenzung** | Grid-/Linear-/Alignment-Placements, Spiegelung, Tilt, unbekannte Skalierung, ungeklärte CRS, grosse absolute Koordinaten | Kein Standardverstoss, aber eine Projektlücke, wenn diese Fälle gefordert sind. |
 | **Teilfähigkeit**       | IFC lesen/schreiben, BCF-XML-Export, lokale IFC-Schema-Prüfung, Projektablage                                            | Belegt, aber nicht vollständig.                                                 |
-| **Echte Lücke**         | IDS, bSDD, BCF-Import/API, offizieller Validator, CDE-Metadaten, LOIN/IDM                                                | Für viele openBIM-Aufgaben erforderlich; heute nicht vorhanden.                 |
+| **Echte Lücke**         | IDS-Produktpfad, bSDD, BCF-Import/API, offizieller Validator, CDE-Metadaten, LOIN/IDM                                     | Für viele openBIM-Aufgaben erforderlich; heute nicht oder nur als Worker-Kern vorhanden. |
 | **Nicht belegt**        | MVD-Zertifizierung, externe BCF-Abnahme, reale IFC4.3-Alignment-Modelle                                                  | Es gibt keine Aussage, weil der Nachweis fehlt.                                 |
 
 ## 6. Auswirkung auf Ausschreibungen
 
 ### Beispiel 1: «IFC-Modelle koordinieren»
 
-BauReady kann einen Teil abdecken: Modelle lesen, Kollisionen prüfen, BCF-XML exportieren. **Nicht** abgedeckt: BCF-Import, BCF-API, IDS-Prüfung, IFC4.3-Alignment.
+BauReady kann einen Teil abdecken: Modelle lesen, Kollisionen prüfen, BCF-XML exportieren. **Nicht** abgedeckt: BCF-Import, BCF-API, IDS-Produktpfad, IFC4.3-Alignment.
 
 ### Beispiel 2: «IDS-Anforderungen prüfen»
 
-BauReady kann das **heute nicht**. Es braucht zuerst einen IDS-Checker. Eine IFC-Kollisionsprüfung ist kein IDS-Check.
+BauReady hat dafür einen **IDS-1.0-Worker-Kern** (XSD-Audit, sechs Facets, fail-closed JSON). Es fehlen aber noch Upload, Queue, API, UI und die fachliche Abnahme; eine IFC-Kollisionsprüfung ist kein IDS-Check.
 
 ### Beispiel 3: «Open-BIM-Daten liefern»
 
