@@ -44,7 +44,7 @@ BauReady soll nur Aussagen machen, die durch Code und Tests belegt sind.
 
 - Jede Aussage nennt Standardversion, BauReady-Beleg und Prüfgrenze.
 - «Open-BIM-konform», «IFC-zertifiziert», «IDS-konform» und «BCF-API-konform» sind gesperrt, solange der Nachweis fehlt.
-- Die Wiki ist im Repository versioniert und im GitHub-Wiki veröffentlicht (sobald technisch möglich).
+- Die Wiki ist im Repository versioniert und als statische GitHub-Pages-Site veröffentlicht.
 
 ### Nicht im Scope
 

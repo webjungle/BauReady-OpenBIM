@@ -65,7 +65,7 @@ BauReady hat heute **keine belegte Implementierung** für:
 | [Lücken und Roadmap](./OpenBIM-Luecken-und-Roadmap.html)      | Prioritäten, Arbeitspakete, Abnahmekriterien und was bewusst nicht gebaut wird.            |
 | [Schweiz und ISO 19650](./OpenBIM-Schweiz-und-ISO-19650.html) | CDE-Anforderungen, Schweizer Praxisquellen, IDC und openbim.ch.                            |
 | [Quellen](./OpenBIM-Quellen.html)                             | Normquellen, offizielle Seiten, PDFs und die Grenzen der Recherche.                        |
-| [Veröffentlichung](./OpenBIM-Veroeffentlichung.html)          | Wie diese Seiten in das GitHub-Wiki kommen und was aktuell blockiert.                      |
+| [Veröffentlichung](./OpenBIM-Veroeffentlichung.html)          | Wie die Seiten als statische GitHub-Pages-Site veröffentlicht und gepflegt werden.         |
 
 ## Statuslegende
 
@@ -87,7 +87,7 @@ BauReady hat heute **keine belegte Implementierung** für:
 
 ## Pflege
 
-- **Quelle der Wahrheit:** `wiki/openbim/` im Repository. Das GitHub-Wiki ist eine veröffentlichte Kopie.
+- **Quelle der Wahrheit:** `wiki/openbim/` im Repository. Die GitHub-Pages-Seite ist eine veröffentlichte Kopie.
 - **Überprüfung:** bei jeder Änderung an IFC-Worker, BCF-Export, Projektablage oder neuen Standardsversionen.
 - **Mindestens:** Standardversion, Datum, BauReady-Beleg und offene Punkte nachführen.
 - **Keine stillen Anpassungen:** Wenn eine Fähigkeit noch nicht belegt ist, bleibt der Status «offen» oder «nicht geprüft».

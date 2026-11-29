@@ -65,7 +65,7 @@ Zweck: Nachvollziehbare Quellen für die Wiki. Keine Quelle wird als Zertifizier
 - **IDC-Seiten sind JavaScript-/Navigationslastig.** Die Seiten `open-bim-standards`, `warum-open-bim` und `bim-workflow` lieferten beim Abruf überwiegend Navigation. Verwendet wurde die PDF-Modellierungsempfehlung sowie die Über-seiten von IDC/openbim.ch.
 - **Keine privaten Modelle.** Es wurden keine echten Projektmodelle gelesen, kopiert oder getestet.
 - **Keine neuen Testreihen.** Für diesen Auftrag wurden keine Builds, Tests oder Browserabläufe ausgeführt. Die bestehenden Nachweise in `docs/ifc-coordination/` bleiben datiert und werden hier nur eingeordnet.
-- **Keine Veröffentlichung.** Das GitHub-Wiki wurde nicht beschrieben; das Wiki-Repository war am 29.11.2026 nicht erreichbar.
+- **Veröffentlichung als statische Seite.** Die Dokumentation wird über GitHub Pages veröffentlicht; das GitHub-Wiki wird nicht verwendet.
 
 ## 6. Pflege der Quellen
 

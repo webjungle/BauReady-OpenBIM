@@ -86,7 +86,7 @@ Die folgenden Punkte sind am 29.11.2026 im Arbeitsbaum belegt. Sie sind **techni
 - Die IDC-Seiten `open-bim-standards`, `warum-open-bim`, `bim-workflow` liefern per Web-Abruf überwiegend Navigation. Verwendet wurde die PDF-Modellierungsempfehlung V1.1 für ArchiCAD sowie die IDC-/openbim.ch-Über-seiten.
 - Es wurden **keine echten Projektmodelle** gelesen, kopiert oder getestet. Alle Aussagen zur Laufzeit oder Geometrie bleiben synthetisch bzw. dokumentationsbasiert.
 - Es wurden **keine Testreihen, Builds oder Browserabläufe** für diesen Auftrag ausgeführt. Die bestehenden Nachweise in `docs/ifc-coordination/` bleiben datierte technische Nachweise, keine neue Abnahme.
-- Die GitHub-Wiki-Veröffentlichung ist nicht ausgeführt; das Wiki-Repository war nicht erreichbar.
+- Die Veröffentlichung erfolgt als statische GitHub-Pages-Site. Das GitHub-Wiki wird wegen der Free-Plan-Grenze für private Repositories nicht verwendet.
 
 ## 5. Standard-Matrix
 
